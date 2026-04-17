@@ -10,11 +10,27 @@ public class Patient extends Person {
     private boolean admitted;
     private List<Appointment> appointments;
 
+    // =====
+
+    private String insuranceID;
+    private List<String> procedureID;
+    private List<String> medsAdministered;
+    private String primaryMD;
+    private String nurseInCharge;
+
+    // =====
+
     public Patient(String name, int id, int age, String gender, String phoneNumber, String medicalHistory) {
         super(name, id, age, gender, phoneNumber);
         this.medicalHistory = medicalHistory;
         this.admitted = false;
         this.appointments = new ArrayList<>();
+
+        this.insuranceID = insuranceID;
+        this.medsAdministered = new ArrayList<>();
+        this.procedureID = new ArrayList<>();
+        this.primaryMD = insuranceID;
+        this.nurseInCharge = procedureID;
     }
 
     @Override
@@ -29,6 +45,47 @@ public class Patient extends Person {
         admitted = true;
         System.out.println(getName() + " has been admitted.");
     }
+
+    // =====
+
+    public void procedurePerformed(String procedureID) throws InvalidOperationException {
+        if (procedureID == null) {
+            throw new InvalidOperationException("No procedure ID available");
+        } else {
+            this.procedureID.add(procedureID);
+        }
+    }
+
+    public void medsAdministered(String medsAdministered) throws InvalidOperationException {
+        if (medsAdministered == null) {
+            throw new InvalidOperationException("Invalid Entry");
+        }
+        this.medsAdministered.add(medsAdministered);
+    }
+
+    public void assignPrimaryMD(String primaryMD) throws InvalidOperationException {
+        if (primaryMD == null) {
+            throw new InvalidOperationException("Invalid Entry");
+        }
+        this.primaryMD = primaryMD;
+    }
+
+    public void assignNurseInCharge(String nurseInCharge) throws InvalidOperationException {
+        if (nurseInCharge == null) {
+            throw new InvalidOperationException("Invalid Entry");
+        }
+        this.nurseInCharge = nurseInCharge;
+    }
+
+    public void setInsuranceID(String insuranceID) {
+        this.insuranceID = insuranceID;
+    }
+    public String getInsuranceID() {
+        return insuranceID;
+    }
+
+
+    // =====
 
     public void dischargePatient() throws InvalidOperationException {
         if (!admitted) {
